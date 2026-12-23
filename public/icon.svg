@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ShotSpec 光圈標誌">
+  <rect width="512" height="512" rx="112" fill="#090A0D"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="#12151B" stroke="#2A3140" stroke-width="6"/>
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#2A3140" stroke-width="10"/>
+  <circle cx="256" cy="256" r="126" fill="none" stroke="#F59E0B" stroke-width="10" stroke-dasharray="18 22" stroke-linecap="round"/>
+  <path d="M256 154 L322 256 L256 358 L190 256 Z" fill="none" stroke="#F8FAFC" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="34" fill="#090A0D" stroke="#38BDF8" stroke-width="12"/>
+  <circle cx="256" cy="256" r="10" fill="#F59E0B"/>
+  <path d="M256 76 L256 108 M436 256 L404 256 M256 436 L256 404 M76 256 L108 256" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+</svg>

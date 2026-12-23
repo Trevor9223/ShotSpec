@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --ss-bg: #090a0d;
+  --ss-surface: #12151b;
+  --ss-surface-elev: #1a1e27;
+  --ss-surface-active: #232936;
+  --ss-border: #2a3140;
+  --ss-text: #f8fafc;
+  --ss-text-muted: #b8c2d1;
+  --ss-accent: #f59e0b;
+  --ss-on-accent: #090a0d;
+  --ss-flash: #38bdf8;
+  --ss-on-flash: #090a0d;
+  --ss-flash-soft: rgba(56, 189, 248, 0.14);
+  --ss-ok: #22c55e;
+  --ss-ok-soft: rgba(34, 197, 94, 0.14);
+  --ss-warn: #f59e0b;
+  --ss-warn-soft: rgba(245, 158, 11, 0.14);
+  --ss-danger: #ef4444;
+  --ss-danger-soft: rgba(239, 68, 68, 0.15);
+  --ss-info-soft: rgba(56, 189, 248, 0.13);
+  color-scheme: dark;
+}
+
+[data-theme="sunlight"] {
+  --ss-bg: #f4f5f7;
+  --ss-surface: #ffffff;
+  --ss-surface-elev: #e8ecf1;
+  --ss-surface-active: #dce3ec;
+  --ss-border: #cbd5e1;
+  --ss-text: #090d16;
+  --ss-text-muted: #334155;
+  --ss-accent: #c2410c;
+  --ss-on-accent: #ffffff;
+  --ss-flash: #0369a1;
+  --ss-on-flash: #ffffff;
+  --ss-flash-soft: rgba(3, 105, 161, 0.11);
+  --ss-ok: #15803d;
+  --ss-ok-soft: rgba(21, 128, 61, 0.11);
+  --ss-warn: #b45309;
+  --ss-warn-soft: rgba(180, 83, 9, 0.12);
+  --ss-danger: #b91c1c;
+  --ss-danger-soft: rgba(185, 28, 28, 0.12);
+  --ss-info-soft: rgba(3, 105, 161, 0.1);
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--ss-bg);
+    color: var(--ss-text);
+    font-family:
+      system-ui,
+      -apple-system,
+      "PingFang TC",
+      "Noto Sans TC",
+      "Microsoft JhengHei",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+    touch-action: manipulation;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--ss-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-readout {
+  font-family:
+    ui-monospace,
+    "SF Mono",
+    "JetBrains Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 8px);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 8px);
+}
+
+.app-shell {
+  min-height: 100dvh;
+  background-color: var(--ss-bg);
+  color: var(--ss-text);
+}
+
+.hud-card {
+  background-color: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 14px;
+}
+
+.hud-surface-elev {
+  background-color: var(--ss-surface-elev);
+  border: 1px solid var(--ss-border);
+}
+
+.hud-btn {
+  min-height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--ss-border);
+  background-color: var(--ss-surface-elev);
+  color: var(--ss-text);
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out, opacity 120ms ease-out;
+}
+
+.hud-btn:active:not(:disabled) {
+  opacity: 0.85;
+}
+
+.hud-btn[aria-pressed="true"],
+.hud-btn[data-active="true"] {
+  background-color: var(--ss-accent);
+  border-color: var(--ss-accent);
+  color: var(--ss-on-accent);
+}
+
+.hud-btn-flash[aria-pressed="true"] {
+  background-color: var(--ss-flash);
+  border-color: var(--ss-flash);
+  color: var(--ss-on-flash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
